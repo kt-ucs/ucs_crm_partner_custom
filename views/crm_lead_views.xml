@@ -1,0 +1,64 @@
+<odoo>
+    <!-- Form View -->
+    <record id="ucs_crm_partner_crm_lead_inherit_form_views" model="ir.ui.view">
+        <field name="name">ucs.crm.partner.crm.lead.inherit.form.views</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="type_of_investment" options="{'no_open':True,'no_create':True,'no_create_edit': True}" />
+                <field name="zone_of_interest" />
+                <field name="investment_status" />
+                <field name="investor_profile" />
+            </xpath>
+        </field>
+    </record>
+
+        <!-- list View -->
+        <record id="ucs_crm_partner_crm_lead_inherit_list_view" model="ir.ui.view">
+        <field name="name">ucs.crm.partner.crm.lead.inherit.list.view</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_case_tree_view_leads"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//list" position="inside">
+                <field name="type_of_investment" options="{'no_open':False,'no_create':False}" optional="hide" />
+                <field name="zone_of_interest" optional="hide" />
+                <field name="investment_status" optional="hide" />
+                <field name="investor_profile" optional="hide" />
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="ucs_crm_partner_crm_lead_inherit_search_view" model="ir.ui.view">
+    <field name="name">ucs.crm.partner.crm.lead.inherit.search.view</field>
+    <field name="model">crm.lead</field>
+    <field name="inherit_id" ref="crm.view_crm_case_leads_filter"/>
+    <field name="arch" type="xml">
+        <xpath expr="//search" position="inside">
+            <field name="type_of_investment"/>
+            <field name="zone_of_interest"/>
+            <separator/>
+
+            <group>
+                <filter string="Investment Status"
+                        name="group_investment_status"
+                        context="{'group_by':'investment_status'}"/>
+
+                <filter string="Investor Profile"
+                        name="group_investor_profile"
+                        context="{'group_by':'investor_profile'}"/>
+            </group>
+
+        </xpath>
+
+    </field>
+</record>
+
+
+
+
+
+</odoo>

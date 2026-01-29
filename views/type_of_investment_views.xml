@@ -1,0 +1,49 @@
+<odoo>
+	<record id="ucs_crm_partner_type_of_investment_list_view" model="ir.ui.view">
+		<field name="name">ucs.crm.partner.type.of.investment.list.view</field>
+		<field name="model">type.of.investment</field>
+		<field name="arch" type="xml">
+		<list>
+			<field name="name"/>
+		</list>
+		</field>
+	</record>
+
+
+	<record id="ucs_crm_partner_type_of_investment_form_view" model="ir.ui.view">
+		<field name="name">ucs.crm.partner.type.of.investment.form.view</field>
+		<field name="model">type.of.investment</field>
+		<field name="arch" type="xml">
+		<form>
+			<sheet>
+				<group>
+					<field name="name"/>
+				</group>
+			</sheet>
+		</form>
+		</field>
+	</record>
+
+	<record id="action_type_of_investment" model="ir.actions.act_window">
+        <field name="name">Type of Investment</field>
+        <field name="res_model">type.of.investment</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_type_of_investment_crm"
+              name="Type of Investment"
+              parent="crm.crm_menu_config"
+              action="action_type_of_investment"
+              sequence='20'
+             />
+
+    <menuitem id="menu_type_of_investment_res_partner"
+              name="Type of Investment"
+              parent="contacts.res_partner_menu_config"
+              action="action_type_of_investment"
+             />
+
+
+
+
+</odoo>

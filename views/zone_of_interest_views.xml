@@ -1,0 +1,45 @@
+<odoo>
+	<record id="ucs_crm_partner_zone_of_interest_list_view" model="ir.ui.view">
+		<field name="name">ucs.crm.partner.zone.of.interest.list.view</field>
+		<field name="model">zone.of.interest</field>
+		<field name="arch" type="xml">
+		<list>
+		<field name="name"/>
+		</list>
+		</field>
+	</record>
+
+
+	<record id="ucs_crm_partner_zone_of_interest_form_view" model="ir.ui.view">
+		<field name="name">ucs.crm.partner.zone.of.interest.form.view</field>
+		<field name="model">zone.of.interest</field>
+		<field name="arch" type="xml">
+		<form>
+		<sheet>
+		<group>
+		<field name="name"/>
+		</group>
+		</sheet>
+		</form>
+		</field>
+	</record>
+
+	<record id="action_zone_of_interest" model="ir.actions.act_window">
+        <field name="name">Zone of Interest</field>
+        <field name="res_model">zone.of.interest</field>
+        <field name="view_mode">list,form</field>
+       
+    </record>
+
+    <menuitem id="menu_zone_of_interest_crm"
+              name="Zone of Interest"
+              parent="crm.crm_menu_config"
+              action="action_zone_of_interest"
+              sequence='30'/>
+
+        <menuitem id="menu_zone_of_interest_res_partner"
+              name="Zone of Interest"
+              parent="contacts.res_partner_menu_config"
+              action="action_zone_of_interest"/>
+
+</odoo>

@@ -1,0 +1,57 @@
+<odoo>
+    <!-- Form View -->
+    <record id="ucs_crm_partner_res_partner_inherit_form_views" model="ir.ui.view">
+        <field name="name">ucs.crm.partner.res_partner.inherit.form.views</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//group/field[@name='website']" position="after">
+                <field name="type_of_investment" />
+                <field name="zone_of_interest" />
+                <field name="investment_status" />
+                <field name="investor_profile" />
+            </xpath>
+
+        </field>
+    </record>
+
+    <!-- List View -->
+    <record id="ucs_crm_partner_res_partner_inherit_list_view" model="ir.ui.view">
+        <field name="name">ucs.crm.partner.res.partner.inherit.list.view</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_tree"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//list" position="inside">
+                <field name="type_of_investment" options="{'no_open':False,'no_create':False}" optional="hide" />
+                <field name="zone_of_interest" optional="hide" />
+                <field name="investment_status" optional="hide" />
+                <field name="investor_profile" optional="hide" />
+            </xpath>
+        </field>
+    </record>
+
+        <!-- Search View -->
+    <record id="ucs_crm_partner_res_partner_inherit_search_view" model="ir.ui.view">
+        <field name="name">ucs.crm.partner.res.partner.inherit.search.view</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_res_partner_filter"/>
+        <field name="arch" type="xml">
+        <xpath expr="//group" position="inside">
+        <!-- Searchable fields -->
+        <field name="type_of_investment"/>
+        <field name="zone_of_interest"/></xpath>
+        <!-- Selection fields for group-by -->
+        <group>
+                <filter string="Investment Status"
+                        name="group_investment_status"
+                        context="{'group_by':'investment_status'}"/>
+
+                <filter string="Investor Profile"
+                        name="group_investor_profile"
+                        context="{'group_by':'investor_profile'}"/>
+            </group>
+        </field>
+    </record>
+</odoo>
